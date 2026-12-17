@@ -1,0 +1,18 @@
+# Downloaded providers and modules
+.terraform/
+
+# State files
+*.tfstate
+*.tfstate.*
+
+# Saved plans
+*.tfplan
+tfplan
+
+# Real variable values
+*.tfvars
+*.tfvars.json
+
+# Crash logs
+crash.log
+crash.*.log
