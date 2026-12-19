@@ -11,7 +11,7 @@ Work in progress. A lab build of an Azure hub-and-spoke network, written in Terr
 
 ## Progress
 - [x] Tooling, budget alert and repo set up
-- [ ] Remote state
+- [x] Remote state
 - [ ] Hub-and-spoke network
 - [ ] Compute and monitoring
 - [ ] Pipeline
