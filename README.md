@@ -17,3 +17,13 @@ Work in progress. A lab build of an Azure hub-and-spoke network, written in Terr
 - [ ] Pipeline
 - [ ] Governance
 - [ ] Write-up and diagram
+
+## How to run it
+1. Sign in with `az login` and set the subscription:
+   `$env:ARM_SUBSCRIPTION_ID = (az account show --query id -o tsv)`
+2. Create the remote state storage once:
+   `cd bootstrap`, then `terraform init` and `terraform apply`
+3. Use it from the main project:
+   `cd ../terraform`, then `terraform init`, `terraform plan` and `terraform apply`
+4. Tear down when finished: `terraform destroy` in `terraform/`.
+   The state storage account is protected with `prevent_destroy` and is kept.
