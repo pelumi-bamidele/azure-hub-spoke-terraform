@@ -26,6 +26,19 @@ module "spoke_app" {
   bastion_subnet_prefix   = module.hub.bastion_subnet_prefix
 }
 
+module "monitoring" {
+  source = "./modules/monitoring"
+
+  name                = "log-${local.name_suffix}"
+  location            = var.location
+  resource_group_name = module.hub.resource_group_name
+  tags                = local.tags
+
+  nsg_ids = {
+    app = module.spoke_app.nsg_id
+  }
+}
+
 module "spoke_data" {
   source = "./modules/spoke"
 
