@@ -28,7 +28,7 @@ Work in progress. A lab build of an Azure hub-and-spoke network, written in Terr
 4. Tear down when finished: `terraform destroy` in `terraform/`.
    The state storage account is protected with `prevent_destroy` and is kept.
 
-   ## Phase 3: VM, monitoring and backup
+## Phase 3: VM, monitoring and backup
 
 This is a lab. I build it, test it, and destroy it after each session. It isn't a live production system.
 
