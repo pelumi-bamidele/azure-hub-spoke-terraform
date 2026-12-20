@@ -13,7 +13,7 @@ Work in progress. A lab build of an Azure hub-and-spoke network, written in Terr
 - [x] Tooling, budget alert and repo set up
 - [x] Remote state
 - [x] Hub-and-spoke network
-- [ ] Compute and monitoring
+- [x] Compute and monitoring
 - [ ] Pipeline
 - [ ] Governance
 - [ ] Write-up and diagram
