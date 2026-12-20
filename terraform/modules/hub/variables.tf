@@ -27,3 +27,13 @@ variable "shared_subnet_prefix" {
   description = "Range for the shared-services subnet"
   type        = string
 }
+variable "enable_bastion" {
+  description = "Deploy Bastion and its public IP. Costs money every hour it exists, so keep it false unless connecting."
+  type        = bool
+  default     = false
+}
+
+variable "bastion_name" {
+  description = "Name of the Bastion host."
+  type        = string
+}

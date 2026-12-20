@@ -7,6 +7,8 @@ module "hub" {
   address_space         = ["10.100.0.0/22"]
   bastion_subnet_prefix = "10.100.0.0/26"
   shared_subnet_prefix  = "10.100.1.0/24"
+  enable_bastion        = var.enable_bastion
+  bastion_name          = "bas-hub-${local.name_suffix}"
 }
 
 module "spoke_app" {

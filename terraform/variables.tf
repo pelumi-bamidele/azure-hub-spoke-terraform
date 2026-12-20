@@ -25,3 +25,9 @@ variable "admin_ssh_public_key_path" {
   type        = string
   default     = "~/.ssh/pcng-lab.pub"
 }
+
+variable "enable_bastion" {
+  description = "Set true only while connecting to the VM. Bastion bills hourly."
+  type        = bool
+  default     = false
+}

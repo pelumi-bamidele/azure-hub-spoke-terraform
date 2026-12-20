@@ -19,9 +19,9 @@ variable "subnet_id" {
 }
 
 variable "vm_size" {
-  description = "VM size. B2ats_v2 is the cheapest x64 size this subscription can use in UK South (B1s is blocked)."
+  description = "VM size. B-series has no quota or is blocked on this subscription, so F2als_v6 is a cheap 2 vCPU size that works in UK South."
   type        = string
-  default     = "Standard_B2ats_v2"
+  default     = "Standard_F2als_v6"
 }
 
 variable "admin_username" {
