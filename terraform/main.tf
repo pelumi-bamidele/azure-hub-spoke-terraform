@@ -69,3 +69,14 @@ module "monitoring" {
     app = module.spoke_app.nsg_id
   }
 }
+
+module "backup" {
+  source = "./modules/backup"
+
+  name                = "rsv-${local.name_suffix}"
+  location            = var.location
+  resource_group_name = module.hub.resource_group_name
+  vm_id               = module.compute_app.vm_id
+  tags                = local.tags
+}
+
