@@ -20,3 +20,8 @@ variable "owner" {
   type        = string
   default     = "pelumi"
 }
+variable "admin_ssh_public_key_path" {
+  description = "Path to the SSH public key for the test VM. The private key stays on your machine."
+  type        = string
+  default     = "~/.ssh/pcng-lab.pub"
+}

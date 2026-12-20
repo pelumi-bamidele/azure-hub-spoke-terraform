@@ -38,3 +38,14 @@ module "spoke_data" {
   hub_resource_group_name = module.hub.resource_group_name
   bastion_subnet_prefix   = module.hub.bastion_subnet_prefix
 }
+
+module "compute_app" {
+  source = "./modules/compute"
+
+  vm_name              = "vm-app-${local.name_suffix}"
+  location             = var.location
+  resource_group_name  = module.spoke_app.resource_group_name
+  subnet_id            = module.spoke_app.subnet_id
+  admin_ssh_public_key = file(pathexpand(var.admin_ssh_public_key_path))
+  tags                 = local.tags
+}
