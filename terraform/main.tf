@@ -26,19 +26,6 @@ module "spoke_app" {
   bastion_subnet_prefix   = module.hub.bastion_subnet_prefix
 }
 
-module "monitoring" {
-  source = "./modules/monitoring"
-
-  name                = "log-${local.name_suffix}"
-  location            = var.location
-  resource_group_name = module.hub.resource_group_name
-  tags                = local.tags
-
-  nsg_ids = {
-    app = module.spoke_app.nsg_id
-  }
-}
-
 module "spoke_data" {
   source = "./modules/spoke"
 
@@ -63,4 +50,22 @@ module "compute_app" {
   subnet_id            = module.spoke_app.subnet_id
   admin_ssh_public_key = file(pathexpand(var.admin_ssh_public_key_path))
   tags                 = local.tags
+}
+
+module "monitoring" {
+  source = "./modules/monitoring"
+
+  name                = "log-${local.name_suffix}"
+  location            = var.location
+  resource_group_name = module.hub.resource_group_name
+  tags                = local.tags
+
+  action_group_name = "ag-email-${local.name_suffix}"
+  alert_email       = var.alert_email
+  vm_id             = module.compute_app.vm_id
+  vm_name           = module.compute_app.vm_name
+
+  nsg_ids = {
+    app = module.spoke_app.nsg_id
+  }
 }

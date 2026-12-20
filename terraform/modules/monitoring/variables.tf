@@ -35,3 +35,30 @@ variable "tags" {
   description = "Tags applied to every resource in the module."
   type        = map(string)
 }
+
+variable "alert_email" {
+  description = "Email address that receives alerts."
+  type        = string
+  sensitive   = true
+}
+
+variable "action_group_name" {
+  description = "Name of the action group."
+  type        = string
+}
+
+variable "vm_id" {
+  description = "Resource ID of the VM the CPU alert watches."
+  type        = string
+}
+
+variable "vm_name" {
+  description = "Name of the VM, used to name the alert."
+  type        = string
+}
+
+variable "cpu_threshold" {
+  description = "Average CPU percentage that triggers the alert."
+  type        = number
+  default     = 80
+}

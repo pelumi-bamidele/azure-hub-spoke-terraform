@@ -31,3 +31,9 @@ variable "enable_bastion" {
   type        = bool
   default     = false
 }
+
+variable "alert_email" {
+  description = "Email address that receives alerts. Set it in terraform.tfvars, which Git ignores."
+  type        = string
+  sensitive   = true
+}
