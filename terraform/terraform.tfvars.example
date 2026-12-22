@@ -1,1 +1,2 @@
-alert_email = "you@example.com"
+alert_email          = "you@example.com"
+admin_ssh_public_key = "ssh-ed25519 AAAA... your-key-comment"
