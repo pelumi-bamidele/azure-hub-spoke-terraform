@@ -48,7 +48,7 @@ module "compute_app" {
   location             = var.location
   resource_group_name  = module.spoke_app.resource_group_name
   subnet_id            = module.spoke_app.subnet_id
-  admin_ssh_public_key = file(pathexpand(var.admin_ssh_public_key_path))
+  admin_ssh_public_key = var.admin_ssh_public_key
   tags                 = local.tags
 }
 

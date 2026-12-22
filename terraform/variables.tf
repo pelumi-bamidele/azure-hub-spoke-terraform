@@ -20,10 +20,14 @@ variable "owner" {
   type        = string
   default     = "pelumi"
 }
-variable "admin_ssh_public_key_path" {
-  description = "Path to the SSH public key for the test VM. The private key stays on your machine."
+variable "admin_ssh_public_key" {
+  description = "SSH public key text for the test VM. The private key stays on your machine."
   type        = string
-  default     = "~/.ssh/pcng-lab.pub"
+
+  validation {
+    condition     = can(regex("^ssh-(rsa|ed25519) ", var.admin_ssh_public_key))
+    error_message = "Must be public key text starting with ssh-rsa or ssh-ed25519, not a file path."
+  }
 }
 
 variable "enable_bastion" {
