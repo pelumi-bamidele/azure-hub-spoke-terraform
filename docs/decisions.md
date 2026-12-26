@@ -24,3 +24,22 @@ A Recovery Services vault with locally redundant storage, and a daily backup at 
 - Default outbound access is still on for the subnets.
 - The backup retention is short, to keep things cheap.
 - This is a lab and was destroyed after each session.
+
+## Phase 4: pipeline
+
+### OIDC instead of a client secret
+A client secret is a password that can leak or expire. With OIDC, GitHub gives each job a short-lived token and Azure checks where it came from. I set up two rules: one for pull requests and one for the `lab` environment. Newer repos have ID numbers in the token's subject, so the rules include them.
+
+### Roles
+The pipeline has Contributor on the subscription to build and delete resources. It also has Storage Blob Data Contributor on the state storage account, because Contributor alone doesn't give direct access to the data inside it. I didn't use Owner because the pipeline doesn't need to give out permissions.
+
+### Approval before apply and destroy
+Both use the `lab` environment, which waits for me to approve. They also share a concurrency group, so they can't run at the same time.
+
+### Values the runner needs
+The runner doesn't have my SSH key file or my `terraform.tfvars`. The public key is now passed in as text, and the workflow gets it and my alert email from GitHub secrets.
+
+### Known limits
+- Plan and apply use the same identity, so the plan job has more access than it needs. In a company I'd give plan its own identity with read-only access to resources.
+- I approve the apply after reading the plan on the pull request. The apply job then makes a fresh plan, so the two could differ if something changed in between.
+- I'm the only reviewer, so I approve my own deployments. A team would have someone else do it.
