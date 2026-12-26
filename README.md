@@ -14,7 +14,7 @@ Work in progress. A lab build of an Azure hub-and-spoke network, written in Terr
 - [x] Remote state
 - [x] Hub-and-spoke network
 - [x] Compute and monitoring
-- [ ] Pipeline
+- [x] Pipeline
 - [ ] Governance
 - [ ] Write-up and diagram
 
@@ -24,6 +24,7 @@ Work in progress. A lab build of an Azure hub-and-spoke network, written in Terr
 2. Create the remote state storage once:
    `cd bootstrap`, then `terraform init` and `terraform apply`
 3. Use it from the main project:
+   Then copy `terraform/terraform.tfvars.example` to `terraform/terraform.tfvars` and put in your own email and SSH public key.
    `cd ../terraform`, then `terraform init`, `terraform plan` and `terraform apply`
 4. Tear down when finished: `terraform destroy` in `terraform/`.
    The state storage account is protected with `prevent_destroy` and is kept.
@@ -59,3 +60,36 @@ The network from Phase 2, with both peerings connected:
 
 ### Things that went wrong
 My notes on the VM size and quota problems, and the backup soft delete issue, are in [docs/decisions.md](docs/decisions.md).
+
+## Phase 4: GitHub Actions pipeline
+
+Terraform now runs from GitHub Actions instead of my laptop. This is still a lab, and I destroy it after each session.
+
+| Workflow | What starts it | Needs my approval? |
+|---|---|---|
+| Plan | Opening a pull request | No, it only checks the code and shows the plan |
+| Apply | Merging a change to the `terraform` folder, or a button | Yes |
+| Destroy | A button, and typing `destroy` to confirm | Yes |
+
+### Logging in to Azure
+GitHub logs in with OIDC. Each job gets a short-lived token, and Azure only accepts it if it came from a pull request in this repo or from the `lab` environment. There is no client secret to leak or renew.
+
+### Protecting main
+Nobody can push straight to `main`, including me. Every change needs a pull request and a passing plan.
+
+### What I tested
+I merged a small change, approved it, and the pipeline built all 27 resources in under five minutes. I destroyed them the same way.
+
+The deployment waiting for approval:
+
+![Approval gate](docs/images/approval-gate.png)
+
+The finished apply:
+
+![Apply complete](docs/images/apply-complete.png)
+
+The Azure Activity Log, showing that the pipeline's identity created the VM:
+
+![Activity log](docs/images/activity-log.png)
+
+My reasons and the known limits are in [docs/decisions.md](docs/decisions.md).
