@@ -92,4 +92,4 @@ The Azure Activity Log, showing that the pipeline's identity created the VM:
 
 ![Activity log](docs/images/activity-log.png)
 
-My reasons and the known limits are in
+My reasons and the known limits are in [docs/decisions.md](docs/decisions.md).
