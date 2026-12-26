@@ -23,8 +23,8 @@ Work in progress. A lab build of an Azure hub-and-spoke network, written in Terr
    `$env:ARM_SUBSCRIPTION_ID = (az account show --query id -o tsv)`
 2. Create the remote state storage once:
    `cd bootstrap`, then `terraform init` and `terraform apply`
-3. Use it from the main project:
    Then copy `terraform/terraform.tfvars.example` to `terraform/terraform.tfvars` and put in your own email and SSH public key.
+3. Use it from the main project:
    `cd ../terraform`, then `terraform init`, `terraform plan` and `terraform apply`
 4. Tear down when finished: `terraform destroy` in `terraform/`.
    The state storage account is protected with `prevent_destroy` and is kept.
@@ -80,7 +80,7 @@ Nobody can push straight to `main`, including me. Every change needs a pull requ
 ### What I tested
 I merged a small change, approved it, and the pipeline built all 27 resources in under five minutes. I destroyed them the same way.
 
-The deployment waiting for approval:
+A destroy run waiting for my approval:
 
 ![Approval gate](docs/images/approval-gate.png)
 
@@ -92,4 +92,4 @@ The Azure Activity Log, showing that the pipeline's identity created the VM:
 
 ![Activity log](docs/images/activity-log.png)
 
-My reasons and the known limits are in [docs/decisions.md](docs/decisions.md).
+My reasons and the known limits are in
