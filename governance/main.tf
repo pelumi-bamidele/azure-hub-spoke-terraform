@@ -45,7 +45,8 @@ resource "azurerm_subscription_policy_assignment" "require_tag" {
   display_name         = "Require the ${each.key} tag on resources"
   subscription_id      = data.azurerm_subscription.current.id
   policy_definition_id = data.azurerm_policy_definition_built_in.require_tag.id
-  enforce              = false
+  enforce              = true
+  not_scopes           = local.tag_exempt_scopes
 
   parameters = jsonencode({
     tagName = {
@@ -65,7 +66,8 @@ resource "azurerm_subscription_policy_assignment" "require_tag_rg" {
   display_name         = "Require the ${each.key} tag on resource groups"
   subscription_id      = data.azurerm_subscription.current.id
   policy_definition_id = data.azurerm_policy_definition_built_in.require_tag_rg.id
-  enforce              = false
+  enforce              = true
+  not_scopes           = local.tag_exempt_scopes
 
   parameters = jsonencode({
     tagName = {
