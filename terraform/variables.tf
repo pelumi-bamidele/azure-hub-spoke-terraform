@@ -41,3 +41,8 @@ variable "alert_email" {
   type        = string
   sensitive   = true
 }
+
+variable "network_operators_group_id" {
+  description = "Object ID of the Entra group that manages the hub network."
+  type        = string
+}

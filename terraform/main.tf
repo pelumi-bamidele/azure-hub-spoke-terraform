@@ -66,7 +66,8 @@ module "monitoring" {
   vm_name           = module.compute_app.vm_name
 
   nsg_ids = {
-    app = module.spoke_app.nsg_id
+    app  = module.spoke_app.nsg_id
+    data = module.spoke_data.nsg_id
   }
 }
 
@@ -78,5 +79,13 @@ module "backup" {
   resource_group_name = module.hub.resource_group_name
   vm_id               = module.compute_app.vm_id
   tags                = local.tags
+}
+
+# Network operators can manage networking in the hub, and nothing else
+resource "azurerm_role_assignment" "network_operators" {
+  scope                = module.hub.resource_group_id
+  role_definition_name = "Network Contributor"
+  principal_id         = var.network_operators_group_id
+  principal_type       = "Group"
 }
 
