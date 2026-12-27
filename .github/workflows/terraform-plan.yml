@@ -44,3 +44,29 @@ jobs:
 
       - name: Plan
         run: terraform plan -no-color -lock-timeout=5m
+
+  plan-governance:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: governance
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.3"
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+
+      - name: Init
+        run: terraform init
+
+      - name: Validate
+        run: terraform validate
+
+      - name: Plan
+        run: terraform plan -no-color -lock-timeout=5m
