@@ -23,7 +23,7 @@ env:
   ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
   ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
   TF_VAR_alert_email: ${{ secrets.ALERT_EMAIL }}
-  TF_VAR_admin_ssh_public_key: ${{ secrets.ADMIN_SSH_PUBLIC_KEY }}
+  TF_VAR_network_operators_group_id: ${{ secrets.NETWORK_OPERATORS_GROUP_ID }}
   TF_INPUT: "false"
 
 jobs:

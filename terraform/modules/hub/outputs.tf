@@ -21,3 +21,7 @@ output "shared_subnet_id" {
 output "bastion_subnet_prefix" {
   value = azurerm_subnet.bastion.address_prefixes[0]
 }
+
+output "resource_group_id" {
+  value = azurerm_resource_group.hub.id
+}
