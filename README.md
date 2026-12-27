@@ -15,7 +15,7 @@ Work in progress. A lab build of an Azure hub-and-spoke network, written in Terr
 - [x] Hub-and-spoke network
 - [x] Compute and monitoring
 - [x] Pipeline
-- [ ] Governance
+- [x] Governance
 - [ ] Write-up and diagram
 
 ## How to run it
@@ -23,11 +23,14 @@ Work in progress. A lab build of an Azure hub-and-spoke network, written in Terr
    `$env:ARM_SUBSCRIPTION_ID = (az account show --query id -o tsv)`
 2. Create the remote state storage once:
    `cd bootstrap`, then `terraform init` and `terraform apply`
-   Then copy `terraform/terraform.tfvars.example` to `terraform/terraform.tfvars` and put in your own email and SSH public key.
+   Then copy `terraform/terraform.tfvars.example` to `terraform/terraform.tfvars` and put in your own email, SSH public key and the object ID of an Entra group for the network operators.
 3. Use it from the main project:
    `cd ../terraform`, then `terraform init`, `terraform plan` and `terraform apply`
 4. Tear down when finished: `terraform destroy` in `terraform/`.
    The state storage account is protected with `prevent_destroy` and is kept.
+   If you ran a VM backup, check for a leftover `AzureBackupRG_uksouth_1` resource group and delete it. Azure makes that one, so Terraform doesn't know about it.
+5. The governance rules are separate. Create `governance/terraform.tfvars` with your `alert_email`, then run the same commands in `governance/`.
+   Your account needs to be able to assign policies on the subscription.
 
 ## Phase 3: VM, monitoring and backup
 
@@ -69,6 +72,7 @@ Terraform now runs from GitHub Actions instead of my laptop. This is still a lab
 |---|---|---|
 | Plan | Opening a pull request | No, it only checks the code and shows the plan |
 | Apply | Merging a change to the `terraform` folder, or a button | Yes |
+| Governance apply | Merging a change to the `governance` folder, or a button | Yes |
 | Destroy | A button, and typing `destroy` to confirm | Yes |
 
 ### Logging in to Azure
@@ -91,5 +95,42 @@ The finished apply:
 The Azure Activity Log, showing that the pipeline's identity created the VM:
 
 ![Activity log](docs/images/activity-log.png)
+
+My reasons and the known limits are in [docs/decisions.md](docs/decisions.md).
+
+## Phase 5: Governance
+
+This phase adds rules for how the subscription can be used. They live in their own `governance` folder with their own state file, so destroying the lab doesn't remove them.
+
+| Control | What it does |
+|---|---|
+| Allowed regions | Blocks anything outside UK South and UK West |
+| Required tags | Blocks resources and resource groups without an `owner` and `environment` tag |
+| Budget | Emails me at 50% and 90% of £10 a month. It warns me, but it doesn't stop the spending |
+| Network operator role | Gives one Entra group Network Contributor on the hub resource group and nowhere else |
+
+I also fixed a gap from Phase 3. The data spoke's NSG wasn't sending its logs to Log Analytics, and now it does.
+
+### What I tested
+
+| Test | Result |
+|---|---|
+| Create a resource group in West Europe | Blocked |
+| Create one in UK South with no tags | Blocked |
+| Create one in UK South with both tags | Allowed |
+| Create Azure's own backup group with no tags | Allowed, because it's on the exception list |
+
+I'm Owner on the subscription and the rules still blocked me.
+
+![Policy blocking a resource group with no tags](docs/images/policy-blocked.png)
+
+I haven't seen the budget email yet. The budget starts on 1 January 2027.
+
+### Things that went wrong
+**The tag rule would have blocked Azure's own backup group.** I ran the tag rules in watch-only mode first, built the lab and took a VM backup. Azure had created a resource group and a restore point with no tags. I added an exception for the groups Azure manages, then turned blocking on.
+
+**I broke the pipeline.** When I added a new variable to the workflows, I pasted it over the SSH key line. The plan failed on the pull request, so the mistake never reached `main`.
+
+**Destroy left something behind.** After `terraform destroy`, the backup group was still there with a copy of the VM's disk in it. Terraform hadn't created it, so it didn't remove it. I deleted it by hand and now check for it each time.
 
 My reasons and the known limits are in [docs/decisions.md](docs/decisions.md).
